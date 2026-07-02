@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#e8f4ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#0077cc;
+    margin-bottom:20px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#0077cc;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+h2{
+    margin-top:20px;
+    color:#333;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container"><h1>Temperature Converter</h1>
+
+<input type="number" id="temp" placeholder="Enter Temperature">
+
+<select id="unit">
+    <option value="c">Celsius</option>
+    <option value="f">Fahrenheit</option>
+    <option value="k">Kelvin</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+function convertTemp(){
+
+let temp=parseFloat(document.getElementById("temp").value);
+let unit=document.getElementById("unit").value;
+let result=document.getElementById("result");
+
+if(isNaN(temp)){
+    result.innerHTML="Please enter a temperature.";
+    return;
+}
+
+let c,f,k;
+
+if(unit=="c"){
+    c=temp;
+    f=(temp*9/5)+32;
+    k=temp+273.15;
+}
+
+if(unit=="f"){
+    c=(temp-32)*5/9;
+    f=temp;
+    k=c+273.15;
+}
+
+if(unit=="k"){
+    c=temp-273.15;
+    f=(c*9/5)+32;
+    k=temp;
+}
+
+result.innerHTML=
+"Celsius: "+c.toFixed(2)+" °C<br>"+
+"Fahrenheit: "+f.toFixed(2)+" °F<br>"+
+"Kelvin: "+k.toFixed(2)+" K";
+
+}
+
+</script>
+
+</body>
+</html>
